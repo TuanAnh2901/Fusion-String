@@ -31,7 +31,7 @@ global-metadata.dat file with the patches applied.
 ### Extracting Strings
 
 ```
-python3 extract.py -i /path/to/global-metadata.dat -o /path/to/output/strings.json
+python3 .\extract.py -i "D:\PvZ Fusion\BepInEx Game Files\PlantsVsZombiesRH_Data\il2cpp_data\Metadata\global-metadata.dat" -o tool_output.json
 ```
 
 This will create a JSON file containing every string literal that can be found
@@ -53,6 +53,12 @@ JSON file.
 
 ```
 python3 patch.py -i /path/to/original-global-metadata.dat -p /path/to/strings.json -o /path/to/patched-global-metadata.dat
+```
+
+### Translation_filter (argurment: --keep-chinese-only, --old-output path/to/old_tool_output.json)
+
+```
+python3 translation_filter.py --keep-chinese-only
 ```
 
 This will create a new global-metadata.dat file with the updated strings. If all
